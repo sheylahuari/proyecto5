@@ -1,0 +1,128 @@
+ <!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GALERÍA FOTOGRAFÍA</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            margin: 0;
+            background-color: #9ba2f1; /* Color aproximado según la imagen */
+            color: #d173a5; 
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-top: 20px;
+            font-weight: bold;
+        }
+
+        .galeria {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); /* columnas más estrechas */
+            gap: 20px;
+            padding: 20px;
+            max-width: 1200px;
+            margin: auto;
+        }
+
+        .galeria img {
+            width: 100%;
+            height: 200px; /* más alto */
+            object-fit: cover; /* imagen completa */
+            background-color: #6791c1; /* fondo blanco */
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .galeria img:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px rgba(153, 208, 219, 0.532);
+        }
+
+        /* Estilo del modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal img {
+            max-width: 90%;
+            max-height: 90vh;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .cerrar {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: white;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.5rem;
+            }
+            .galeria img {
+                height: 200px; /* ajusta altura en móviles */
+            }
+            .cerrar { font-size: 30px; }
+        }
+    </style>
+</head>
+<body>
+    <h1>GALERÍA DE FOTOGRAFÍA</h1>
+
+    <div class="galeria">
+        <img src="gatogris.jpeg" alt="Imagen 1">
+        <img src="frutas.png" alt="Imagen 2">
+        <img src="lima.jpg" alt="Imagen 3">
+        <img src="machupichu.jpg" alt="Imagen 4">
+        <img src="playa-de-montana-arena.webp" alt="Imagen 5">
+        <img src="comida.jpg" alt="Imagen 6">
+    </div>
+
+    <div id="miModal" class="modal">
+        <span class="cerrar">&times;</span>
+        <img id="imgAmpliada" src="">
+    </div>
+
+    <script>
+        const modal = document.getElementById('miModal');
+        const imgAmpliada = document.getElementById('imgAmpliada');
+        const cerrar = document.querySelector('.cerrar');
+
+        document.querySelectorAll('.galeria img').forEach(img => {
+            img.addEventListener('click', () => {
+                modal.style.display = 'flex';
+                imgAmpliada.src = img.src;
+            });
+        });
+
+        cerrar.addEventListener('click', () => {
+            modal.style.display = 'none';
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
